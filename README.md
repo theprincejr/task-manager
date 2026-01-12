@@ -1,4 +1,4 @@
-# Task Manager App
+# Task Manager App by the_prince.jr
 
 A feature-rich Task Manager application built with **React**, **TypeScript**, and a local **Node.js + SQLite** backend. Designed with a Netflix-inspired dark UI.
 
