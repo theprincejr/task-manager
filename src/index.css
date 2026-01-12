@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* React Datepicker Customization */
+.react-datepicker {
+  background-color: #181818 !important;
+  border-color: #333 !important;
+  color: #fff !important;
+  font-family: inherit !important;
+}
+
+.react-datepicker__header {
+  background-color: #141414 !important;
+  border-bottom: 1px solid #333 !important;
+}
+
+.react-datepicker__current-month,
+.react-datepicker__day-name,
+.react-datepicker__day {
+  color: #fff !important;
+}
+
+.react-datepicker__day:hover {
+  background-color: #E50914 !important;
+  color: #fff !important;
+}
+
+.react-datepicker__day--selected {
+  background-color: #E50914 !important;
+  color: #fff !important;
+}
+
+.react-datepicker__triangle {
+  display: none;
+}
+
+.react-datepicker__input-container input {
+  width: 100%;
+  background: transparent;
+  color: white;
+  outline: none;
+}
+
+/* Time Picker Customization */
+.react-datepicker__time-container {
+  border-left: 1px solid #333 !important;
+}
+
+.react-datepicker__time-container .react-datepicker__time {
+  background-color: #181818 !important;
+  color: #fff !important;
+}
+
+.react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box {
+  border-radius: 0 !important;
+}
+
+.react-datepicker__time-list-item {
+  color: #fff !important;
+}
+
+.react-datepicker__time-list-item:hover {
+  background-color: #333 !important;
+}
+
+.react-datepicker__time-list-item--selected {
+  background-color: #E50914 !important;
+}
+
+
+:root {
+  background-color: #141414;
+  /* netflix-black */
+  color: #FFFFFF;
+  --color-netflix-black: #141414;
+  --color-netflix-dark: #181818;
+  --color-netflix-red: #E50914;
+  --color-netflix-white: #FFFFFF;
+  --color-netflix-grey: #B3B3B3;
+  color-scheme: dark;
+}
+
+@theme {
+  --color-netflix-black: #141414;
+  --color-netflix-dark: #181818;
+  --color-netflix-red: #E50914;
+  --color-netflix-white: #FFFFFF;
+  --color-netflix-grey: #B3B3B3;
+}
+
+::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
