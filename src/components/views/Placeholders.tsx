@@ -1,4 +1,4 @@
-import { Construction, Calendar as CalendarIcon, ListTodo } from 'lucide-react';
+import { Construction, Calendar as CalendarIcon } from 'lucide-react';
 
 
 export function PlaceholderView({ title, icon: Icon, message }: { title: string, icon: any, message: string }) {

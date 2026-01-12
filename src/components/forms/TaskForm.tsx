@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTaskStore } from '../../store/useTaskStore';
-import { X, Calendar as CalendarIcon, RotateCw, Flag, Tag, Clock } from 'lucide-react';
+import { Calendar as CalendarIcon, RotateCw, Clock } from 'lucide-react';
 import DatePicker from 'react-datepicker';
 import { cn } from '../../lib/utils';
 import type { Status, Priority, Recurrence } from '../../types';
@@ -20,10 +20,6 @@ export function TaskForm({ onClose, initialStatus = 'todo', initialTask }: TaskF
     const [priority, setPriority] = useState<Priority>(initialTask?.priority || 'medium');
     const [dueDate, setDueDate] = useState<Date | null>(initialTask?.dueDate ? new Date(initialTask.dueDate) : null);
     const [tags, setTags] = useState<string[]>(initialTask?.tags || []);
-    const [recurrence, setRecurrence] = useState<Recurrence | undefined>(initialTask?.recurrence);
-
-    // Tag input state
-    const [tagInput, setTagInput] = useState('');
     // Recurrence logic local state
     const [showRecurrence, setShowRecurrence] = useState(!!initialTask?.recurrence);
     const [recurrenceType, setRecurrenceType] = useState<Recurrence['type'] | 'none'>((initialTask?.recurrence?.type as any) || 'none');
@@ -37,7 +33,6 @@ export function TaskForm({ onClose, initialStatus = 'todo', initialTask }: TaskF
             setPriority(initialTask.priority);
             setDueDate(initialTask.dueDate ? new Date(initialTask.dueDate) : null);
             setTags(initialTask.tags || []);
-            setRecurrence(initialTask.recurrence);
 
             if (initialTask.recurrence) {
                 setShowRecurrence(true);

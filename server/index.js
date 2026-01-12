@@ -1,12 +1,21 @@
 import express from 'express';
 import cors from 'cors';
 import db from './db.js';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+
+// Serve static files from the dist directory (built frontend)
+const distPath = join(__dirname, '..', 'dist');
+app.use(express.static(distPath));
 
 // Routes
 
@@ -108,6 +117,13 @@ app.delete('/api/tasks/:id', (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
+// Catch-all route to serve index.html for client-side routing (excluding API routes)
+app.get(/^(?!\/api).*/, (req, res) => {
+    res.sendFile(join(distPath, 'index.html'));
+});
+
+app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+    console.log(`Database: ${process.env.DB_PATH || 'default location'}`);
 });
